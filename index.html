@@ -1,0 +1,1553 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Καλλιων · 以弗所的回忆</title>
+<style>
+/* ═══════════════════════════════════════════════
+   Καλλιων · 以弗所的回忆
+   配色：深蓝 #1a2a4a · 白 #fdfcf8 · 酒红 #8b2942
+   字体：汉字宋体 / 古希腊文 Times New Roman
+   ═══════════════════════════════════════════════ */
+
+:root{
+  --navy:#1a2a4a;
+  --navy-deep:#0f1a30;
+  --navy-light:#2c4267;
+  --cream:#fdfcf8;
+  --white:#ffffff;
+  --wine:#8b2942;
+  --wine-light:#a83855;
+  --gold:#b8a07a;
+  --ink:#2a2a2a;
+  --muted:#6b6b6b;
+  --serif-cn:"Times New Roman","Times","SimSun","Songti SC","Noto Serif SC",serif;
+  --serif-gr:"Times New Roman","Times",serif;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  font-family:var(--serif-cn);
+  color:var(--ink);
+  background:var(--cream);
+  line-height:1.9;
+  overflow-x:hidden;
+  font-weight:600;
+}
+/* 所有希腊文元素统一用 Times New Roman */
+.gr,.greek,em.gr{font-family:var(--serif-gr) !important;}
+
+/* ── 首页（萨福诗扉） ─────────────────────── */
+#landing{
+  position:fixed;inset:0;z-index:100;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  transition:opacity 1.4s ease,visibility 1.4s;
+  background:var(--navy-deep);
+}
+#landing.hidden{opacity:0;visibility:hidden;pointer-events:none;}
+#landing .bg{
+  position:absolute;inset:0;
+  background:url('关于以弗所（城市）/网站首页背景.jpg') center/cover no-repeat;
+  opacity:.32;
+  filter:sepia(.25);
+}
+#landing .veil{
+  position:absolute;inset:0;
+  background:linear-gradient(180deg,rgba(15,26,48,.55) 0%,rgba(15,26,48,.35) 50%,rgba(15,26,48,.6) 100%);
+}
+#landing .brand{
+  position:absolute;top:2.2rem;left:0;right:0;text-align:center;
+  color:rgba(253,252,248,.92);
+  font-size:clamp(1.05rem,2.2vw,1.5rem);
+  letter-spacing:.35em;
+  font-weight:400;
+  opacity:0;animation:fadeDown 1.6s .4s ease forwards;
+}
+#landing .poem{
+  position:relative;z-index:2;text-align:center;
+  max-width:min(680px,86vw);
+  opacity:0;animation:fadeUp 2s 1s ease forwards;
+}
+#landing .poem .gr-line{
+  font-family:var(--serif-gr);
+  color:var(--wine-light);
+  font-size:clamp(1.25rem,2.8vw,1.9rem);
+  font-style:normal;
+  letter-spacing:.06em;
+  line-height:2.1;
+  margin-bottom:1.6rem;
+}
+#landing .poem .cn-line{
+  color:var(--cream);
+  font-size:clamp(1.1rem,2.2vw,1.5rem);
+  letter-spacing:.15em;
+  line-height:2;
+}
+#landing .poem .divider{
+  width:60px;height:1px;background:rgba(253,252,248,.45);
+  margin:1.8rem auto;
+}
+#landing .poem .attr{
+  color:rgba(253,252,248,.7);
+  font-size:.92rem;letter-spacing:.2em;
+}
+#landing .enter{
+  position:absolute;bottom:14%;left:0;right:0;text-align:center;z-index:2;
+  opacity:0;animation:fadeUp 2s 2s ease forwards;
+}
+#landing .enter a{
+  display:inline-block;cursor:pointer;text-decoration:none;
+  color:var(--cream);
+  font-size:1.05rem;letter-spacing:.5em;
+  padding:.8rem 2.4rem .8rem 2.9rem;
+  border:1px solid rgba(253,252,248,.4);
+  border-radius:2px;
+  transition:all .6s ease;
+  background:rgba(253,252,248,.04);
+}
+#landing .enter a:hover{
+  border-color:var(--cream);
+  background:rgba(253,252,248,.1);
+  letter-spacing:.6em;
+}
+#landing .enter .gr{
+  font-family:var(--serif-gr);
+  display:block;font-size:.85rem;letter-spacing:.3em;
+  margin-bottom:.5rem;color:rgba(253,252,248,.65);
+}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+
+/* ── 主页面框架 ─────────────────────────── */
+#main{opacity:0;transition:opacity 1.6s ease;}
+#main.reveal{opacity:1;}
+
+/* 导航栏 */
+nav.topbar{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  background:var(--navy);
+  display:flex;align-items:center;justify-content:center;gap:3rem;
+  padding:1.1rem 2rem;
+  box-shadow:0 2px 20px rgba(0,0,0,.18);
+}
+nav.topbar .logo{
+  position:absolute;left:2rem;
+  color:var(--cream);
+  font-size:1.02rem;letter-spacing:.18em;
+}
+nav.topbar a{
+  color:var(--cream);
+  text-decoration:none;
+  font-size:.98rem;letter-spacing:.3em;
+  padding:.3rem 0;position:relative;
+  transition:color .4s;
+  cursor:pointer;
+}
+nav.topbar a::after{
+  content:'';position:absolute;bottom:0;left:50%;transform:translateX(-50%);
+  width:0;height:1px;background:var(--cream);
+  transition:width .5s ease;
+}
+nav.topbar a:hover::after,nav.topbar a.active::after{width:100%;}
+
+/* ── 章节通用 ──────────────────────────── */
+section.page{
+  min-height:100vh;
+  padding:6.5rem 2rem 4rem;
+  max-width:1100px;margin:0 auto;
+  display:none;
+  animation:sectionIn 1s ease;
+}
+section.page.visible{display:block;}
+@keyframes sectionIn{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+section.page h2{
+  font-size:1.7rem;letter-spacing:.2em;
+  color:var(--navy);
+  margin-bottom:.6rem;
+  font-weight:600;
+}
+section.page h2 .gr{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--wine);font-size:1.1rem;letter-spacing:.05em;
+  display:block;margin-top:.3rem;
+}
+section.page .lede{
+  color:var(--muted);font-size:.95rem;letter-spacing:.08em;
+  margin-bottom:3rem;max-width:640px;
+}
+
+/* ── 城市图集卡片 ──────────────────────── */
+.city-intro{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:2rem;
+}
+.card{
+  background:var(--white);
+  border:1px solid #e8e4da;
+  border-radius:3px;
+  overflow:hidden;
+  transition:transform .5s ease,box-shadow .5s ease;
+}
+.card:hover{transform:translateY(-5px);box-shadow:0 12px 30px rgba(26,42,74,.12);}
+.card .imgbox{
+  height:220px;overflow:hidden;position:relative;
+  background:var(--navy-deep);
+  cursor:zoom-in;
+}
+.card .imgbox img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .8s ease,opacity .6s;
+  opacity:0;
+}
+.card .imgbox img.loaded{opacity:1;}
+.card .imgbox img:hover{transform:scale(1.05);}
+.card .imgbox.before::after{
+  content:'遗址今貌';
+  position:absolute;top:.7rem;left:.7rem;
+  background:rgba(26,42,74,.85);color:var(--cream);
+  font-size:.72rem;letter-spacing:.15em;padding:.2rem .6rem;
+  pointer-events:none;
+}
+.card .imgbox.after::after{
+  content:'场景还原';
+  position:absolute;top:.7rem;left:.7rem;
+  background:var(--wine);color:var(--cream);
+  font-size:.72rem;letter-spacing:.15em;padding:.2rem .6rem;
+  pointer-events:none;
+}
+.card .imgbox .zoomicon{
+  position:absolute;bottom:.7rem;right:.7rem;
+  background:rgba(15,26,48,.7);color:var(--cream);
+  width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.85rem;opacity:0;transition:opacity .4s;
+  pointer-events:none;
+}
+.card .imgbox:hover .zoomicon{opacity:1;}
+.card .body{padding:1.4rem 1.6rem 1.6rem;}
+.card .body h3{
+  font-size:1.12rem;color:var(--navy);letter-spacing:.12em;
+  margin-bottom:.3rem;font-weight:600;
+}
+.card .body .gr-name{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--wine);font-size:.92rem;margin-bottom:.8rem;
+}
+.card .body p{
+  font-size:.92rem;color:#444;line-height:1.85;
+  text-align:justify;
+}
+
+/* 布局图区块 */
+.map-section{margin:3.5rem 0;}
+.map-section h3{
+  color:var(--navy);letter-spacing:.15em;font-size:1.15rem;
+  margin-bottom:1.2rem;
+  padding-bottom:.5rem;border-bottom:1px solid #ddd8cc;
+}
+.map-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(380px,1fr));
+  gap:1.6rem;
+}
+.map-grid .card .imgbox{height:260px;}
+
+/* ── Lightbox 图片放大 ─────────────────── */
+#lightbox{
+  position:fixed;inset:0;z-index:200;
+  background:rgba(10,15,30,.92);
+  display:none;align-items:center;justify-content:center;
+  cursor:zoom-out;
+  animation:lbIn .4s ease;
+}
+#lightbox.show{display:flex;}
+#lightbox img{
+  max-width:92vw;max-height:88vh;
+  object-fit:contain;border-radius:2px;
+  box-shadow:0 8px 60px rgba(0,0,0,.5);
+}
+#lightbox .lb-caption{
+  position:absolute;bottom:2rem;left:0;right:0;
+  text-align:center;color:rgba(253,252,248,.85);
+  font-size:.95rem;letter-spacing:.15em;
+}
+#lightbox .lb-close{
+  position:absolute;top:1.5rem;right:1.8rem;
+  color:rgba(253,252,248,.7);font-size:1.6rem;
+  cursor:pointer;line-height:1;
+}
+@keyframes lbIn{from{opacity:0;}to{opacity:1;}}
+
+/* ── 文献畅读 ──────────────────────────── */
+.lit-tabs{
+  display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:2.5rem;
+}
+.lit-tabs button{
+  font-family:var(--serif-cn);
+  background:transparent;border:1px solid #ccc6b8;
+  color:var(--navy);font-size:.9rem;letter-spacing:.15em;
+  padding:.55rem 1.2rem;cursor:pointer;border-radius:2px;
+  transition:all .4s;
+}
+.lit-tabs button:hover{border-color:var(--navy);}
+.lit-tabs button.on{
+  background:var(--navy);color:var(--cream);border-color:var(--navy);
+}
+.lit-panel{display:none;animation:sectionIn .7s ease;}
+.lit-panel.on{display:block;}
+
+.lit-search{
+  margin-bottom:2rem;
+}
+.lit-search input{
+  font-family:var(--serif-cn);
+  width:100%;padding:.7rem 1rem;
+  border:1px solid #ccc6b8;border-radius:2px;
+  font-size:.95rem;background:var(--white);
+}
+.lit-search input:focus{outline:none;border-color:var(--navy-light);}
+
+.lit-entry{
+  background:var(--white);border:1px solid #eae6dc;
+  padding:1.2rem 1.5rem;margin-bottom:1rem;border-radius:2px;
+  transition:border-color .4s;
+}
+.lit-entry:hover{border-color:var(--navy-light);}
+.lit-entry .src{
+  font-size:.85rem;color:var(--wine);letter-spacing:.05em;
+  margin-bottom:.6rem;
+}
+.lit-entry .src .period{
+  color:var(--muted);font-size:.8rem;margin-left:.5rem;
+}
+.lit-entry .gr{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--navy);font-size:1rem;
+  line-height:1.9;margin-bottom:.6rem;
+  display:block;
+}
+.lit-entry .zh{
+  font-size:.93rem;color:#333;line-height:1.9;
+  text-align:justify;
+}
+
+.lit-count{
+  color:var(--muted);font-size:.85rem;margin-bottom:1.5rem;
+  letter-spacing:.08em;
+}
+
+/* ── 碑铭板块 ──────────────────────────── */
+.insc-entry{
+  background:var(--white);border:1px solid #eae6dc;
+  padding:1.3rem 1.6rem;margin-bottom:1.2rem;border-radius:2px;
+  transition:border-color .4s;
+}
+.insc-entry:hover{border-color:var(--navy-light);}
+.insc-entry .insc-head{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:.8rem;flex-wrap:wrap;gap:.5rem;
+}
+.insc-entry .insc-id{
+  font-family:var(--serif-gr);font-weight:600;
+  color:var(--wine);font-size:1rem;letter-spacing:.05em;
+}
+.insc-entry .insc-find{
+  font-size:.82rem;color:var(--muted);
+  letter-spacing:.05em;
+}
+.insc-entry .insc-find::before{
+  content:'📍 ';
+}
+.insc-entry .insc-gr{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--navy);font-size:1rem;
+  line-height:2;margin-bottom:.6rem;
+  display:block;
+}
+.insc-entry .insc-note{
+  font-size:.85rem;color:#666;line-height:1.8;
+  border-top:1px dashed #ddd8cc;padding-top:.6rem;margin-top:.6rem;
+}
+.insc-entry .toggle-zh{
+  background:var(--navy);color:var(--cream);
+  border:none;padding:.35rem .9rem;font-size:.82rem;
+  letter-spacing:.1em;cursor:pointer;border-radius:2px;
+  font-family:var(--serif-cn);
+  transition:background .3s;
+}
+.insc-entry .toggle-zh:hover{background:var(--navy-light);}
+.insc-entry .insc-zh{
+  display:none;font-size:.93rem;color:#333;line-height:1.9;
+  text-align:justify;margin-top:.6rem;
+  animation:sectionIn .5s ease;
+}
+.insc-entry .insc-zh.show{display:block;}
+
+/* ── 故事占位 ──────────────────────────── */
+.story-placeholder{
+  text-align:center;padding:5rem 2rem;
+  color:var(--muted);
+}
+.story-placeholder .icon{
+  font-size:3rem;margin-bottom:1.5rem;opacity:.4;
+}
+.story-placeholder h3{
+  color:var(--navy);font-size:1.3rem;letter-spacing:.2em;
+  margin-bottom:1rem;font-weight:600;
+}
+.story-placeholder p{
+  max-width:480px;margin:0 auto;line-height:2;
+  font-size:.95rem;
+}
+.story-placeholder .gr{
+  font-family:var(--serif-gr);font-style:normal;
+  color:var(--wine);margin-top:1.5rem;font-size:1rem;
+}
+
+/* ── 页脚 ──────────────────────────── */
+footer{
+  text-align:center;padding:2.5rem 1rem;
+  color:var(--muted);font-size:.82rem;letter-spacing:.15em;
+  border-top:1px solid #e8e4da;
+}
+footer .gr{font-family:var(--serif-gr);font-style:normal;color:var(--wine);}
+
+/* ── Kallion对话页 ── */
+#dialogue-page{
+  position:fixed;inset:0;z-index:200;
+  background:linear-gradient(135deg,#0f1a30 0%,#1a2a4a 50%,#0f1a30 100%);
+  display:none;
+}
+#dialogue-page.show{display:flex;}
+#dialogue-page .dialogue-layout{
+  display:flex;width:100%;height:100%;
+  align-items:stretch;
+}
+#dialogue-page .portrait-col{
+  flex:0 0 38%;
+  display:flex;align-items:center;justify-content:center;
+  padding:2rem;
+}
+#dialogue-page .kallion-portrait{
+  width:100%;max-width:420px;
+  height:auto;max-height:88vh;
+  object-fit:contain;object-position:center top;
+  border-radius:8px;
+  border:3px solid rgba(212,175,55,.5);
+  box-shadow:0 0 60px rgba(212,175,55,.25),0 10px 40px rgba(0,0,0,.6);
+}
+#dialogue-page .chat-col{
+  flex:1;display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:2rem 3rem 2rem 1rem;
+  gap:1rem;overflow-y:auto;
+}
+/* Kallion气泡 — 左侧 */
+#dialogue-page .bubble{
+  max-width:75%;
+  padding:1.2rem 1.6rem;
+  border-radius:16px;
+  box-shadow:0 6px 20px rgba(0,0,0,.35);
+  opacity:0;
+  transform:translateY(15px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+#dialogue-page .bubble.show{opacity:1;transform:translateY(0);}
+#dialogue-page .bubble.kallion{
+  align-self:flex-start;
+  background:rgba(253,252,248,.95);
+  border-bottom-left-radius:4px;
+}
+#dialogue-page .bubble.player{
+  align-self:flex-end;
+  background:rgba(212,175,55,.92);
+  border-bottom-right-radius:4px;
+}
+#dialogue-page .bubble .bubble-text{
+  font-family:var(--serif-gr);font-style:normal;
+  color:#4a2a5a;font-size:1.1rem;line-height:1.9;
+}
+#dialogue-page .bubble.player .bubble-text{color:#3a1a4a;}
+#dialogue-page .bubble .bubble-zh{
+  display:none;margin-top:.7rem;padding-top:.7rem;
+  border-top:1px dashed rgba(255,255,255,.25);
+  font-family:var(--serif-cn);font-weight:600;
+  color:#ffffff;font-size:.95rem;line-height:1.8;
+}
+#dialogue-page .bubble.player .bubble-zh{color:#ffffff;}
+#dialogue-page .bubble .toggle-zh{
+  display:inline-block;margin-bottom:.5rem;
+  background:none;border:1px solid currentColor;
+  padding:.2rem .6rem;font-size:.75rem;cursor:pointer;
+  border-radius:3px;font-family:var(--serif-cn);
+  opacity:.7;
+}
+#dialogue-page .bubble .toggle-zh:hover{opacity:1;}
+#dialogue-page .bubble.zh-on .bubble-zh{display:block;}
+#dialogue-page .choices{
+  display:flex;flex-direction:column;gap:.6rem;
+  margin-top:.5rem;
+}
+#dialogue-page .choice-btn{
+  background:rgba(253,252,248,.12);
+  border:1px solid rgba(212,175,55,.4);
+  border-radius:8px;padding:.8rem 1.2rem;
+  font-family:var(--serif-gr);font-style:normal;
+  color:rgba(253,252,248,.9);font-size:.95rem;line-height:1.7;
+  cursor:pointer;text-align:left;
+  transition:all .3s;
+  opacity:0;transform:translateY(10px);
+}
+#dialogue-page .choice-btn.show{opacity:1;transform:translateY(0);}
+#dialogue-page .choice-btn:hover{
+  background:rgba(212,175,55,.25);border-color:var(--gold);
+}
+#dialogue-page .choice-btn .choice-label{
+  font-family:var(--serif-cn);font-style:normal;font-weight:600;
+  color:var(--gold);margin-right:.5rem;
+}
+#dialogue-page .progress-dots{
+  position:absolute;bottom:1.2rem;right:2rem;
+  display:flex;gap:.4rem;
+}
+#dialogue-page .dot{
+  width:9px;height:9px;border-radius:50%;
+  background:rgba(255,255,255,.2);
+}
+#dialogue-page .dot.active{background:var(--gold);}
+#dialogue-page .dot.done{background:rgba(212,175,55,.5);}
+
+/* ── 页面锁定状态 ── */
+.locked{position:relative;pointer-events:none;opacity:.6;}
+.locked::after{
+  content:'🔒 对话解锁中';
+  position:absolute;top:50%;left:50%;
+  transform:translate(-50%,-50%);
+  background:rgba(15,26,48,.9);color:var(--gold);
+  padding:.5rem 1rem;border-radius:4px;
+  font-size:.9rem;letter-spacing:.1em;
+  z-index:5;
+}
+
+/* ── 响应式 ──────────────────────────── */
+@media(max-width:768px){
+  nav.topbar{gap:1.2rem;padding:1rem;}
+  nav.topbar .logo{position:static;margin-bottom:.3rem;}
+  nav.topbar{flex-wrap:wrap;}
+  .city-intro,.map-grid{grid-template-columns:1fr;}
+  section.page{padding:6rem 1.2rem 3rem;}
+}
+
+/* ── 双选项子菜单 ──────────────────────── */
+.sub-nav{
+  display:flex;gap:1.5rem;margin-bottom:2.5rem;
+  border-bottom:1px solid #ddd8cc;padding-bottom:1rem;
+}
+.sub-nav a{
+  text-decoration:none;color:var(--navy);
+  font-size:1rem;letter-spacing:.15em;
+  padding:.5rem 1.2rem;border-radius:2px;
+  transition:all .4s;cursor:pointer;
+  background:transparent;border:1px solid #ccc6b8;
+}
+.sub-nav a:hover{border-color:var(--navy);background:rgba(26,42,74,.05);}
+.sub-nav a.active{
+  background:var(--navy);color:var(--cream);
+  border-color:var(--navy);
+}
+
+/* ── 交互地图 ──────────────────────────── */
+.map-interactive{
+  position:relative;
+  width:100%;
+  max-width:1200px;
+  margin:0 auto;
+  border-radius:4px;
+  overflow:hidden;
+  box-shadow:0 8px 30px rgba(26,42,74,.2);
+  background:#000;
+}
+.map-interactive img.map-bg{
+  width:100%;height:auto;display:block;
+}
+.map-interactive .nav-ball{
+  position:absolute;
+  width:48px;height:48px;
+  border-radius:50%;
+  background:radial-gradient(circle,#ff5555 0%,#cc0000 70%,#990000 100%);
+  border:4px solid #fff;
+  box-shadow:0 0 25px rgba(255,0,0,.9),0 0 50px rgba(255,0,0,.5),0 4px 15px rgba(0,0,0,.4);
+  cursor:grab;
+  z-index:10;
+  transition:box-shadow .3s,transform .2s;
+}
+.map-interactive .nav-ball:hover{
+  transform:scale(1.15);
+  box-shadow:0 0 35px rgba(255,0,0,1),0 0 70px rgba(255,0,0,.7),0 4px 20px rgba(0,0,0,.5);
+}
+.map-interactive .nav-ball:active{cursor:grabbing;}
+.map-interactive .nav-ball.dragging{
+  transform:scale(1.25);
+  box-shadow:0 0 40px rgba(255,0,0,1),0 0 80px rgba(255,0,0,.8);
+}
+.map-interactive .landmark{
+  position:absolute;
+  width:40px;height:40px;
+  transform:translate(-50%,-50%);
+  cursor:pointer;
+  z-index:5;
+}
+.map-interactive .landmark .pin{
+  width:100%;height:100%;
+  border-radius:50% 50% 50% 0;
+  background:rgba(139,41,66,.9);
+  transform:rotate(-45deg);
+  border:2px solid #fff;
+  box-shadow:0 4px 12px rgba(0,0,0,.4);
+  transition:all .4s;
+  display:flex;align-items:center;justify-content:center;
+}
+.map-interactive .landmark .pin::after{
+  content:'';
+  width:12px;height:12px;
+  border-radius:50%;
+  background:#fff;
+}
+.map-interactive .landmark:hover .pin{
+  background:var(--wine-light);
+  transform:rotate(-45deg) scale(1.2);
+}
+.map-interactive .landmark .label{
+  position:absolute;
+  top:-28px;left:50%;
+  transform:translateX(-50%);
+  background:rgba(15,26,48,.9);
+  color:var(--cream);
+  padding:.2rem .6rem;
+  font-size:.72rem;
+  white-space:nowrap;
+  border-radius:2px;
+  opacity:0;
+  transition:opacity .3s;
+  pointer-events:none;
+}
+.map-interactive .landmark:hover .label{opacity:1;}
+
+/* ── 还原图Lightbox ────────────────────── */
+#recon-lightbox{
+  position:fixed;inset:0;z-index:300;
+  background:rgba(0,0,0,.92);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;
+  cursor:zoom-out;
+}
+#recon-lightbox.show{display:flex;}
+#recon-lightbox img{
+  max-width:90vw;max-height:70vh;
+  border-radius:4px;
+  box-shadow:0 10px 60px rgba(0,0,0,.6);
+}
+#recon-lightbox .recon-caption{
+  color:var(--cream);
+  margin-top:1.5rem;
+  text-align:center;
+  max-width:600px;
+}
+#recon-lightbox .recon-caption h3{
+  font-size:1.2rem;letter-spacing:.15em;
+  margin-bottom:.5rem;
+}
+#recon-lightbox .recon-caption p{
+  font-size:.9rem;line-height:1.8;
+  opacity:.85;
+}
+#recon-lightbox .recon-close{
+  position:absolute;top:1.5rem;right:1.8rem;
+  color:rgba(253,252,248,.8);
+  font-size:2rem;cursor:pointer;
+  line-height:1;
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════ 首页：萨福诗扉 ═══════════ -->
+<div id="landing">
+  <div class="bg"></div>
+  <div class="veil"></div>
+  <div class="brand"><span class="gr">Καλλιων</span> · 以弗所的回忆</div>
+  <div class="poem">
+    <div class="gr-line">μνασασθαι τινα φαιμι και ἕτερον ἀμμεων.</div>
+    <div class="divider"></div>
+    <div class="cn-line">我说，会有人记得我们。</div>
+    <div class="divider"></div>
+    <div class="attr">—— 萨福，前七世纪</div>
+  </div>
+  <div class="enter">
+    <a id="enterBtn"><span class="gr">εἴσοδος</span>进入</a>
+  </div>
+</div>
+
+<!-- ═══════════ 主页面 ═══════════ -->
+<div id="main">
+
+  <nav class="topbar">
+    <div class="logo"><span class="gr">Καλλιων</span> · 以弗所的回忆</div>
+    <a data-page="city" class="active">关于城市</a>
+    <a data-page="lit">文献畅读</a>
+    <a data-page="story">了解我的故事</a>
+  </nav>
+
+  <!-- ── 关于城市 ── -->
+  <section id="page-city" class="page visible">
+    <h2>关于城市
+      <span class="gr">Ἐφεσος · Ephesus</span>
+    </h2>
+    <p class="lede">从爱琴海东岸的港湾到卡尔斯特河畔的平原，以弗所曾是伊奥尼亚最显赫的城邦之一。</p>
+
+    <!-- 双选项子菜单 -->
+    <div class="sub-nav">
+      <a id="sub-stop" class="active">定点驻足</a>
+      <a id="sub-walk">跟随 Kallion</a>
+    </div>
+
+    <!-- 定点驻足（原城市图集） -->
+    <div id="city-stop">
+    <p class="lede">这里有阿尔忒弥斯神庙的圣火，有凯尔苏斯图书馆的书卷，有海港大剧院的回声——今与昔，在此重叠。点击任意图片可查看大图。</p>
+
+    <div class="city-intro">
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/以弗所全城俯瞰.jpg"><img src="关于以弗所（城市）/以弗所全城俯瞰.jpg" alt="以弗所还原全景"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>全城俯瞰</h3>
+          <div class="gr-name">Ἐφεσος · 全景</div>
+          <p>以弗所坐落于爱琴海东岸、卡尔斯特河（Cayster）河口平原，背靠科勒索斯山（Coressus）。罗马帝国时期，城市依山面港，沿库瑞忒斯大街（Curetes Street）自海港向德尔斐尼乌斯神殿方向铺展，是小亚细亚西岸最繁华的都市之一。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/图书馆今貌.jpg"><img src="关于以弗所（城市）/图书馆今貌.jpg" alt="凯尔苏斯图书馆今貌"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>凯尔苏斯图书馆</h3>
+          <div class="gr-name">Βιβλιοθηκη του Κιρσου · Celsus Library</div>
+          <p>建于公元110年前后，为纪念亚细亚总督凯尔苏斯·波勒米阿努斯而建。曾藏书约一万二千卷，是古典世界三大图书馆之一。立面以美德女神雕像装饰，如今残存的立面仍以其精妙的透视结构闻名于世。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/凯尔苏斯图书馆（场景还原）.jpg"><img src="关于以弗所（城市）/凯尔苏斯图书馆（场景还原）.jpg" alt="凯尔苏斯图书馆还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>图书馆场景还原</h3>
+          <div class="gr-name">Ἀναπαραστασις</div>
+          <p>还原图展示了图书馆昔日的宏伟面貌：双层立面、立柱与壁龛中的书卷柜。凯尔苏斯本人的石棺葬于地下室内——这座建筑既是学问的殿堂，也是一座庄严的陵墓。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/海港大剧院（还原）.jpg"><img src="关于以弗所（城市）/海港大剧院（还原）.jpg" alt="海港大剧院还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>海港大剧院</h3>
+          <div class="gr-name">Θεατρον · Great Theatre</div>
+          <p>依山而建，可容纳约两万五千名观众，是古代世界最大的剧场之一。从希腊化时期始建，历经罗马帝国扩建。剧场面向昔日海港大道——使徒保罗曾在此面对银匠的喧嚣（《使徒行传》十九章），古希腊的回声在此与早期基督教的布道交织。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/海港大剧院今貌.jpg"><img src="关于以弗所（城市）/海港大剧院今貌.jpg" alt="海港大剧院今貌"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>大剧院今貌</h3>
+          <div class="gr-name">Θεατρον σημερον</div>
+          <p>如今剧场的阶梯席位仍历历可数，石阶上的风化痕迹诉说着两千年的沧桑。每年夏季，这里仍举办以弗所艺术节——古代的回声从未真正消散。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/阿尔忒弥斯神庙（还原）.jpg"><img src="关于以弗所（城市）/阿尔忒弥斯神庙（还原）.jpg" alt="阿尔忒弥斯神庙还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>阿尔忒弥斯神庙</h3>
+          <div class="gr-name">Ἀρτεμισιον · Temple of Artemis</div>
+          <p>古代世界七大奇迹之一。神庙建于公元前四世纪，以弗所人的阿尔忒弥斯是融合了安纳托利亚母神崇拜的丰饶女神。公元前356年，赫罗斯特拉托斯为求名而纵火焚毁神庙——据说那一夜，正是亚历山大诞生之夜。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/神殿遗址.jpg"><img src="关于以弗所（城市）/神殿遗址.jpg" alt="阿尔忒弥斯神庙遗址"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>神庙遗址</h3>
+          <div class="gr-name">Ἐρειπια</div>
+          <p>今日仅剩一根重新拼凑的立柱矗立在沼泽般的原地。当年一百二十七根大理石柱环绕的恢弘神殿，如今只余这一根孤柱，与遍地残石——正如斯特拉波所言，"万城都崇拜以弗所的阿尔忒弥斯"，而神庙本身已沉入大地。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/Kuretes大街（还原）.jpg"><img src="关于以弗所（城市）/Kuretes大街（还原）.jpg" alt="Kuretes大街还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>库瑞忒斯大街</h3>
+          <div class="gr-name">Ὁδος τῳν Κουρητῳν · Curetes Street</div>
+          <p>从哈德良门通往图书馆的石板大道，是罗马时期以弗所的主街。两侧排列着商铺、住宅与纪念碑——爱奥尼亚柱式的廊柱、马赛克铺就的庭院、墙上残留的灰泥壁画，都在诉说昔日行人如织的繁华。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/Kuretes大街（原貌）.jpg"><img src="关于以弗所（城市）/Kuretes大街（原貌）.jpg" alt="Kuretes大街今貌"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>大街今貌</h3>
+          <div class="gr-name">Ὁδος σημερον</div>
+          <p>石板路仍在，只是行人换成了追寻历史的访客。两侧的墙基与拱门沉默地伫立，偶尔在残垣间发现一枚古罗马铜钱的锈迹，仿佛是时间遗落的一句悄悄话。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/哈德良门.jpg"><img src="关于以弗所（城市）/哈德良门.jpg" alt="哈德良门"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>哈德良门</h3>
+          <div class="gr-name">Πυλη του Ἁδριανου · Gate of Hadrian</div>
+          <p>建于公元二世纪，纪念哈德良皇帝的巡幸。这座拱门矗立在库瑞忒斯大街的起点，拱门上的提丰浮雕与装饰性的人字墙，是弗拉维时期以弗所建筑装饰艺术的代表作。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/哈德良喷泉（还原）.jpg"><img src="关于以弗所（城市）/哈德良喷泉（还原）.jpg" alt="哈德良门"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>哈德良门</h3>
+          <div class="gr-name">Κρηνη του Ἁδριανου · Fountain of Hadrian</div>
+          <p>位于大街转角处的八角形喷泉，是罗马城市供水系统的精致缩影。昔日清泉从大理石浮雕间涌出，为往来行人提供甘泉——如今水脉已断，但喷泉的轮廓仍可辨认。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/高级住宅区.jpg"><img src="关于以弗所（城市）/高级住宅区.jpg" alt="高级住宅区"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>高级住宅区</h3>
+          <div class="gr-name">Οἰκιες τῳν Πλακῳν · Terrace Houses</div>
+          <p>依山而建的贵族宅邸，墙面饰有精美的灰泥壁画与马赛克地板。从私人浴室到中庭花园，这些"台地住宅"展示了罗马帝国时期以弗所上流社会的日常生活——壁画上的葡萄藤、诗人与神话场景，历久弥新。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/议会厅(odeion).jpg"><img src="关于以弗所（城市）/议会厅(odeion).jpg" alt="议会厅"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>议会厅（Odeion）</h3>
+          <div class="gr-name">Ὠδειον · Odeion / Bouleuterion</div>
+          <p>这座半圆形的小型剧场兼议事厅，可容纳约一千四百人。既是城邦议事会的集会场所，也是小型音乐演出的场地——以弗所的政治与艺术，在此共享同一片石阶。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox after" data-src="关于以弗所（城市）/神殿（还原）.jpg"><img src="关于以弗所（城市）/神殿（还原）.jpg" alt="德尔斐尼乌斯神殿还原"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>德尔斐尼乌斯神殿</h3>
+          <div class="gr-name">Δελφινιον · Temple of Delphinian Apollo</div>
+          <p>位于城市北端、海港大道旁的阿波罗神殿。据传说，爱奥尼亚建城者安德罗克罗斯（Androclus）在此建立最初的祭坛——以弗所的建城神话，便从这里开始。</p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="imgbox before" data-src="关于以弗所（城市）/Nike.jpg"><img src="关于以弗所（城市）/Nike.jpg" alt="Nike雕像"><span class="zoomicon">+</span></div>
+        <div class="body">
+          <h3>胜利女神 Nike</h3>
+          <div class="gr-name">Νικη · Nike</div>
+          <p>散落在遗址中的 Nike 残雕——展开双翼的胜利女神，是希腊化时期以弗所雕塑艺术的杰作。她曾装饰在喷泉、拱门与纪念碑上，如今只余优雅的衣褶与翅膀的纹路，仍令人联想到她飞翔的姿态。</p>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- 城市布局图 -->
+    <div class="map-section">
+      <h3>城市布局与线路</h3>
+      <div class="map-grid">
+        <div class="card">
+          <div class="imgbox" style="height:300px;" data-src="关于以弗所（城市）/以弗所城市布局2.png"><img src="关于以弗所（城市）/以弗所城市布局2.png" alt="以弗所城市布局图"><span class="zoomicon">+</span></div>
+          <div class="body">
+            <h3>城市布局图</h3>
+            <p>罗马时期以弗所的城市格局：从海港大道到库瑞忒斯大街，从大剧院到图书馆，从住宅区到阿尔忒弥斯神庙——城市的脉络如同一幅展开的地图，每一条街道都通向一段历史。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="imgbox" style="height:300px;" data-src="关于以弗所（城市）/以弗所全景--线路图.png"><img src="关于以弗所（城市）/以弗所全景--线路图.png" alt="以弗所游览线路图"><span class="zoomicon">+</span></div>
+          <div class="body">
+            <h3>遗址线路图</h3>
+            <p>今日考古遗址的参观路线：从上入口进入，沿库瑞忒斯大街下行，经哈德良门、住宅区、图书馆，最终抵达大剧院与海港遗址。两千年后的我们，仍沿着古人的足迹行走。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 今昔对比 -->
+    <div class="map-section">
+      <h3>今昔对照</h3>
+      <div class="map-grid">
+        <div class="card">
+          <div class="imgbox" style="height:300px;" data-src="关于以弗所（城市）/图书馆今昔对比.jpg"><img src="关于以弗所（城市）/图书馆今昔对比.jpg" alt="图书馆今昔对比"><span class="zoomicon">+</span></div>
+          <div class="body">
+            <h3>图书馆 · 今与昔</h3>
+            <p>同一座立面，两个时代。昔日的金碧辉煌与今日的残柱断壁——时间在同一面墙上留下了两种笔迹。</p>
+          </div>
+        </div>
+        <div class="card">
+          <div class="imgbox" style="height:300px;" data-src="关于以弗所（城市）/panorama.jpg"><img src="关于以弗所（城市）/panorama.jpg" alt="以弗所全景"><span class="zoomicon">+</span></div>
+          <div class="body">
+            <h3>今日全景</h3>
+            <p>从科勒索斯山坡俯瞰遗址——曾经繁忙的港口已淤塞为沼泽，曾经宏伟的神殿已化为田畴。但石头仍在，沉默而坚定。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div><!-- /city-stop -->
+
+    <!-- 跟随Kallion（交互地图） -->
+    <div id="city-walk" style="display:none;">
+      <p class="lede">拖动红色导航球，在以弗所的遗址图上巡游。当你经过重要地标时，点击酒红色图钉即可查看该处的历史还原图。</p>
+      <div class="map-interactive" id="mapBox">
+        <img class="map-bg" src="关于以弗所（城市）/以弗所城市布局2.png" alt="以弗所城市布局图">
+        <div class="nav-ball" id="navBall" style="left:50%;top:50%;"></div>
+        <!-- 地标由JS动态生成 -->
+      </div>
+      <p style="text-align:center;color:var(--muted);font-size:.85rem;margin-top:1rem;letter-spacing:.1em;">
+        💡 提示：拖动红色圆点漫游全城 · 点击酒红色图钉查看历史还原
+      </p>
+    </div>
+
+  </section>
+
+  <!-- ── 文献畅读 ── -->
+  <section id="page-lit" class="page">
+    <h2>文献畅读
+      <span class="gr">Ἀναγνωσματα · Ancient Testimonia</span>
+    </h2>
+    <p class="lede">以弗所不是一座只有石头的城。以下收录了从古典炖锅语料库中检索整理的全部相关原句——希腊文原文在上，汉语译文在下。按主题分类，亦可在搜索框中检索。</p>
+
+    <div class="lit-search">
+      <input type="text" id="litSearch" placeholder="搜索作者、书名或关键词……">
+    </div>
+
+    <div class="lit-tabs">
+      <button class="on" data-group="all">全部文献</button>
+      <button data-group="inscriptions">碑铭集（57条）</button>
+      <button data-group="artemis_temple">阿尔忒弥斯神庙</button>
+      <button data-group="novel">以弗所传奇</button>
+      <button data-group="plutarch">普鲁塔克集</button>
+      <button data-group="founding">建城传说</button>
+      <button data-group="christian">基督教与书信</button>
+      <button data-group="geography">地理与港口</button>
+      <button data-group="famous">赫拉克利特与名人</button>
+      <button data-group="xenophon">色诺芬集</button>
+      <button data-group="athenaeus">阿特纳奥斯集</button>
+      <button data-group="games">竞技与节庆</button>
+      <button data-group="jewish">犹太社团</button>
+      <button data-group="papyri">纸草文书</button>
+      <button data-group="trade">物产与贸易</button>
+    </div>
+
+    <div class="lit-count" id="litCount"></div>
+    <div id="litList"></div>
+  </section>
+
+  <!-- ── 了解我的故事 ── -->
+  <section id="page-story" class="page">
+    <h2>了解我的故事
+      <span class="gr">Μυθος ἐμος · My Story</span>
+    </h2>
+    <p class="lede">我是 <span class="gr">Καλλιων</span>——一个以弗所人的名字。跟随我的视角，走进以弗所的街巷、神庙与海港——每一次对话都有不同的选择，每一条路径都通向不同的结局。</p>
+
+    <div id="story-engine" style="margin-top:2rem;text-align:center;">
+      <button id="storyBegin" style="background:var(--wine);color:#fff;border:none;padding:1rem 2.5rem;border-radius:8px;font-size:1.15rem;cursor:pointer;font-family:var(--serif-cn);font-weight:600;letter-spacing:.1em;">✦ 开始我的故事 ✦</button>
+      <p style="margin-top:1rem;color:var(--muted);font-size:.9rem;">请踏上你的以弗所旅程</p>
+    </div>
+  </section>
+
+  <footer>
+    <span class="gr">Καλλιων · Ἐφεσου μνημαι</span>
+  </footer>
+
+</div><!-- /main -->
+
+<!-- Kallion对话页 -->
+<div id="dialogue-page">
+  <div class="dialogue-layout">
+    <div class="portrait-col">
+      <img class="kallion-portrait" src="kallion.png" alt="Kallion">
+    </div>
+    <div class="chat-col" id="chatCol"></div>
+  </div>
+  <div class="progress-dots" id="progressDots"></div>
+</div>
+
+<!-- 沉浸式故事覆盖层 -->
+<div id="story-overlay" style="display:none;position:fixed;inset:0;z-index:300;background:url('story/ephesus-street.jpg') center/cover no-repeat;">
+  <div style="position:absolute;inset:0;background:rgba(15,26,48,.55);"></div>
+  <div id="story-immersive" style="position:relative;z-index:1;display:flex;flex-direction:column;height:100%;padding:2rem 3rem;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+      <div style="color:rgba(255,255,255,.8);font-family:var(--serif-gr);font-size:1.2rem;letter-spacing:.1em;">Καλλιων · Μυθος</div>
+      <button id="storyExit" style="background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.3);color:#fff;padding:.4rem 1rem;border-radius:4px;cursor:pointer;font-family:var(--serif-cn);font-size:.85rem;">退出故事</button>
+    </div>
+    <div style="display:flex;gap:2rem;flex:1;overflow:hidden;">
+      <div style="flex:0 0 200px;display:flex;flex-direction:column;align-items:center;">
+        <img id="story-avatar" src="" style="width:180px;height:220px;object-fit:cover;border-radius:10px;border:2px solid var(--gold);box-shadow:0 8px 30px rgba(0,0,0,.5);">
+        <div id="story-name" style="margin-top:.8rem;color:#fff;font-weight:600;font-size:1.1rem;text-align:center;"></div>
+      </div>
+      <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+        <div id="story-chat" style="flex:1;overflow-y:auto;padding-right:1rem;"></div>
+        <div id="story-choices" style="display:flex;flex-direction:column;gap:.7rem;margin-top:1rem;"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 结局大页面 -->
+<div id="ending-page" style="display:none;position:fixed;inset:0;z-index:400;background:#000;">
+  <img id="ending-img" src="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.6;">
+  <div style="position:absolute;inset:0;background:linear-gradient(to bottom,rgba(0,0,0,.3) 0%,rgba(0,0,0,.7) 100%);"></div>
+  <div style="position:relative;z-index:1;display:flex;flex-direction:column;justify-content:center;align-items:center;height:100%;padding:3rem;max-width:900px;margin:0 auto;text-align:center;">
+    <div id="ending-label" style="color:var(--gold);font-size:1rem;letter-spacing:.3em;margin-bottom:1rem;">— F I N I S —</div>
+    <h2 id="ending-title" style="color:#fff;font-size:2.5rem;margin-bottom:1.5rem;font-family:var(--serif-gr);"></h2>
+    <p id="ending-text" style="color:rgba(255,255,255,.9);font-size:1.15rem;line-height:2;font-family:var(--serif-cn);margin-bottom:2rem;"></p>
+    <div id="ending-fazit" style="color:rgba(212,175,55,.85);font-size:1.05rem;line-height:2.2;font-style:italic;border-left:3px solid var(--gold);padding-left:1.5rem;text-align:left;max-width:700px;margin-bottom:2.5rem;"></div>
+    <div style="display:flex;gap:1.5rem;justify-content:center;flex-wrap:wrap;">
+      <button id="ending-restart" style="background:var(--wine);color:#fff;border:none;padding:.9rem 2.2rem;border-radius:6px;cursor:pointer;font-family:var(--serif-cn);font-weight:600;font-size:1rem;box-shadow:0 4px 15px rgba(0,0,0,.3);">重新开始</button>
+      <button id="ending-close" style="background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.5);color:#fff;padding:.9rem 2.2rem;border-radius:6px;cursor:pointer;font-family:var(--serif-cn);font-size:1rem;">返回主页面</button>
+    </div>
+  </div>
+</div>
+
+<!-- Lightbox -->
+<div id="lightbox">
+  <span class="lb-close">×</span>
+  <img id="lightboxImg" src="">
+  <div class="lb-caption" id="lightboxCaption"></div>
+</div>
+
+<!-- 还原图Lightbox -->
+<div id="recon-lightbox">
+  <span class="recon-close">×</span>
+  <img id="reconImg" src="">
+  <div class="recon-caption">
+    <h3 id="reconTitle"></h3>
+    <p id="reconDesc"></p>
+  </div>
+</div>
+
+<script src="lit-data-v2.js"></script>
+<script src="inscriptions.js"></script>
+<script src="story-data.js"></script>
+<script>
+/* ── Kallion对话系统 ── */
+const DIALOGUES=[
+  {
+    gr:'χαιρετε, ὦ ξενε, οὐ γαρ σε προτερον εἶδον ποτε, ἀλλα μοι λεγε ποθεν ἔρχεσθαι και τινα πατριδα ἔχειν;',
+    zh:'你好，陌生人。我从前从未见过你——请告诉我，你从何处来，你的故土在何方？',
+    choices:[
+      {label:'α.',gr:'Ἀπ’ Ἐφεσου τῃς σῃς πολεως ἥκω, φιλος δε σοι ἐγω εἰμι. τις δε συ;',
+       zh:'我从以弗所——你的这座城——来，朋友。但你是谁？'},
+      {label:'β.',gr:'Μακροθεν ἀφιγμαι, βουλομαι δε τηνδε την πολιν θεωρειν. προαγε δη.',
+       zh:'我自远方而来，想把这座城看个究竟。你前头带路吧。'},
+      {label:'γ.',gr:'Ἄνθρωπος πας ξεινος ἐν τῳ κοσμῳ· οὐκ ἄξιον την ἐμην πατριδα πυνθανεσθαι.',
+       zh:'人本就是世间的异乡人——不必问我的故乡。'}
+    ]
+  },
+  {
+    gr:'Ἐγω Καλλιων, πατρος μεν Καλλισθενους, μητρος δε Ῥοδοκλειας. την γαρ πολιν ταυτην οἰκῳ ἐν τῃ ἄκρᾳ, ὅπου το τῃς Ἀρτεμιδος ἱερον. ἐγω δε ἐν λογοις και μουσικῃ τερπομαι, ὁρῳν τα τῃς ἡμερας γιγνομενα και ἐμαυτον σκοπῳν.',
+    zh:'我叫Kallion，父亲是Καλλισθενης，母亲是Ῥοδοκλεια。我住在高城之上，就在阿尔忒弥斯神庙旁。我以言辞与音乐自娱，注视着白日所行之事，又反观自身。',
+    choices:[
+      {label:'α.',gr:'Τοιγαρυν συ μεν ἐν τῃ πολει μεν’· ἐγω δε βουλομαι τα ἱερα και τας ὁδους θεωρειν.',
+       zh:'那么你就留在城里吧——我想先去看神殿和街道。'},
+      {label:'β.',gr:'Εἶεν· ἐπει συ τοιουτος εἶ, ἕποι’ ἄν ἐμοι και ἐγω σοι, ἵνα την πολιν κοινῃ θεωρῳμεν.',
+       zh:'好。既然你是这样的人，你我同行吧，一同把这座城看个遍。'},
+      {label:'γ.',gr:'Τι δε ἐστιν ἀνθρωπου βιος, εἰ μη βουλει μετα τῳν φιλων λεγειν;',
+       zh:'若不愿与友同游交谈，人生又有何意义？'}
+    ]
+  },
+  {
+    gr:'Ἀκουω. ἡ γαρ Ἔφεσος αὕτη, ὡς ὁρᾳς, ὑπο μεν του ὕδατος κειμενη, ὑπο δε τῳν λιμενων εἰς θαλατταν. ἐν μεσῳ μεν ἡ ἀγορα, ὑπο δε τας ὁδους τας στοας και τα ἱερα ἵδρυται. εἰ δε βουλει, προασι σε ἐγω ἐπι το θεατρον, ὅπου οἱ Ἕλληνες ἀειδουσιν.',
+    zh:'你听着。以弗所这座城，如你所见，傍水而建，港口通向大海。中央是广场，街道两侧立着柱廊与神殿。你若愿意，我便带你上剧院去——那里希腊人常在歌唱。',
+    choices:[
+      {label:'α.',gr:'Προαγε· ἡ γαρ ἀγορα με νυν πρῳτον τερπει.',
+       zh:'走吧。先让我看看这广场。'},
+      {label:'β.',gr:'Εἰς το θεατρον ἴωμεν, ἔπειτα γαρ και τα ἱερα ὀψομεθα.',
+       zh:'先去剧院，然后再去看神殿。'},
+      {label:'γ.',gr:'Ἐγω μεν ἀρεσκομενος ὑπο τῃς σῃς φωνῃς, ἕπομαι σοι ὅπου ἄν ἄγῃς.',
+       zh:'我已为你的言语所悦，你引我去哪里，我便去哪里。'}
+    ]
+  },
+  {
+    gr:'Ἄνδρα γενναιον ἐν κινδυνῳ δει γνωριζειν, ὡς Πινδαρος φησιν. ἀλλα συ γε, ὦ ξεινε, εἴ και μηδεν ἡμιν κοινον ἔχεις, ὅμως τολμᾳς εἰς την πολιν ταυτην ἀφικνεσθαι. λεγε δη, τι ἐστιν ὅ συ ζητεις;',
+    zh:'品达有言："高贵之人须在危险中方能识得。"但你这陌生人，即便与我素无交情，也敢来到这座城。告诉我，你究竟在寻找什么？',
+    choices:[
+      {label:'α.',gr:'Ζητῳ μεν οὐδεν ἄλλο ἤ την μνημην τῳν γενομενων ἐν τῃ πολει ταυτῃ.',
+       zh:'我所寻别无他物——唯有这座城所经历的一切的记忆。'},
+      {label:'β.',gr:'Ζητῳ τον βιον, ὅν πως ἐγω ὀφειλω ζῃν.',
+       zh:'我在寻找我应当如何度过的人生。'},
+      {label:'γ.',gr:'Ζητῳ οὐδεν· ἡ γαρ ψυχη ἡ ἐμη οἶδεν ὅποι πορευεσθαι.',
+       zh:'我什么也不寻。我的灵魂自知道该往何处去。'}
+    ]
+  }
+];
+
+let dialogueStep=0;
+let dialogueDone=false;
+const chatCol=document.getElementById('chatCol');
+
+function showDialogue(){
+  const dp=document.getElementById('dialogue-page');
+  dp.classList.add('show');
+  chatCol.innerHTML='';
+  dialogueStep=0;
+  setTimeout(renderKallionLine,500);
+}
+
+function makeBubble(speaker,gr,zh){
+  const b=document.createElement('div');
+  b.className='bubble '+speaker;
+  b.innerHTML=
+    '<button class="toggle-zh">显示中译</button>'+
+    '<div class="bubble-text">'+gr+'</div>'+
+    '<div class="bubble-zh">'+zh+'</div>';
+  b.querySelector('.toggle-zh').addEventListener('click',function(e){
+    e.stopPropagation();
+    b.classList.toggle('zh-on');
+    this.textContent=b.classList.contains('zh-on')?'隐藏中译':'显示中译';
+  });
+  chatCol.appendChild(b);
+  chatCol.scrollTop=chatCol.scrollHeight;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));
+  return b;
+}
+
+function renderKallionLine(){
+  const d=DIALOGUES[dialogueStep];
+  makeBubble('kallion',d.gr,d.zh);
+  setTimeout(renderChoices,900);
+}
+
+function renderChoices(){
+  const d=DIALOGUES[dialogueStep];
+  const wrap=document.createElement('div');
+  wrap.className='choices';
+  d.choices.forEach((c,i)=>{
+    const btn=document.createElement('button');
+    btn.className='choice-btn';
+    btn.innerHTML='<span class="choice-label">'+c.label+'</span>'+c.gr+'<button class="toggle-zh" style="background:none;border:1px solid #4a2a5a;color:#4a2a5a;padding:.15rem .5rem;font-size:.7rem;cursor:pointer;border-radius:3px;margin-left:.5rem;font-family:var(--serif-cn);">显示中译</button><span class="choice-zh" style="display:none;margin-top:.3rem;font-size:.85rem;color:#555;font-family:var(--serif-cn);">'+c.zh+'</span>';
+    btn.querySelector('.toggle-zh').addEventListener('click',function(e){
+      e.stopPropagation();
+      const zh=btn.querySelector('.choice-zh');
+      const vis=zh.style.display==='block';
+      zh.style.display=vis?'none':'block';
+      this.textContent=vis?'显示中译':'隐藏中译';
+    });
+    btn.addEventListener('click',()=>{
+      wrap.remove();
+      makeBubble('player',c.gr,c.zh);
+      dialogueStep++;
+      if(dialogueStep>=DIALOGUES.length){
+        setTimeout(finishDialogue,1200);
+      } else {
+        setTimeout(renderKallionLine,1000);
+      }
+    });
+    wrap.appendChild(btn);
+  });
+  chatCol.appendChild(wrap);
+  chatCol.scrollTop=chatCol.scrollHeight;
+  setTimeout(()=>{
+    wrap.querySelectorAll('.choice-btn').forEach((b,i)=>{
+      setTimeout(()=>b.classList.add('show'),i*200);
+    });
+  },100);
+  const dots=document.getElementById('progressDots');
+  dots.innerHTML='';
+  for(let i=0;i<DIALOGUES.length;i++){
+    const dot=document.createElement('div');
+    dot.className='dot'+(i<dialogueStep?' done':'')+(i===dialogueStep?' active':'');
+    dots.appendChild(dot);
+  }
+}
+
+function finishDialogue(){
+  dialogueDone=true;
+  const dp=document.getElementById('dialogue-page');
+  dp.classList.remove('show');
+  document.getElementById('main').classList.add('reveal');
+}
+
+/* ── 进入首页 ── */
+document.getElementById('enterBtn').addEventListener('click',function(){
+  document.getElementById('landing').classList.add('hidden');
+  showDialogue();
+});
+
+/* ── Kallion沉浸式故事引擎 ── */
+let storyStep='n0';
+const ENDINGS={
+  endA:{title:'结局Α · 圆满',img:'story/endA.jpg',text:'Kallion娶了Erasippe，父亲还清债务，Philostratus离开以弗所。',
+    fazit:'"Quis est enim, qui aut quam diuturnum esse se putet, cum mortalis sit? An qui non videt, fortunam eandem manere non posse? — Cicero, Tusculanae Disputationes"<br><br>谁能认为自己会长久，既然终有一死？谁看不见命运之轮永不停转？Kallion与Erasippe的幸福并非理所当然，而是在债务、爱情、友情的重重漩涡中挣得的安宁。真正的富有不是塔兰特，而是与所爱之人共看海港落日。'},
+  endB:{title:'结局Β · 遗憾',img:'story/endB.jpg',text:'Erasippe被迁往希俄斯岛，Kallion留在Selene身边。',
+    fazit:'"Amisissem etiam me ipsum, si illum amisissem. — Cicero, de Amicitia"<br><br>若失去他，我连自己也将失去。Kallion没有失去Selene的友情，却永远失去了Erasippe的笑容。有些选择带来的不是毁灭，而是终身的、温柔的遗憾——这比悲剧更深刻，也更接近人生的真相。'},
+  endC:{title:'结局Γ · 流亡',img:'story/endC.jpg',text:'Kallion与Herodotos乘船前往克里特，远离以弗所。',
+    fazit:'"Navigare necesse est, vivere non est necesse. — Pompeius"<br><br>航行是必要的，活着却不是。Kallion选择了大海而非镣铐。在罗马统治的阴影下，逃亡并非懦弱，而是一个自由人最后的尊严。以弗所的灯火渐远，但爱琴海的风告诉他：城邦会消逝，灵魂永不。'},
+  endD:{title:'结局Δ · 沉沦',img:'story/endD.jpg',text:'父亲自缢，宅邸被夺，Kallion沦为田间贫民。',
+    fazit:'"O Fortunabilis, velut Lunae varietate mutabilis, semper crescis aut decrescis! — Medieval, after Boethius"<br><br>哦，命运女神，如月亮般变幻无常，永远在盈缺之间。Kallion的失败并非个人的过错，而是整个时代的缩影——罗马银行家的贪欲、城邦律法的无力、底层家庭在风暴中的脆弱。这不是故事的结局，这是以弗所本身的命运。'}
+};
+
+document.getElementById('storyBegin').addEventListener('click',function(){
+  document.getElementById('story-overlay').style.display='block';
+  document.getElementById('story-chat').innerHTML='';
+  storyStep='n0';
+  renderStoryNode();
+});
+
+document.getElementById('storyExit').addEventListener('click',function(){
+  document.getElementById('story-overlay').style.display='none';
+});
+
+function renderStoryNode(){
+  const node=STORY_NODES[storyStep];
+  if(!node) return;
+  document.getElementById('story-avatar').src=node.img;
+  document.getElementById('story-name').textContent=node.name;
+  const chat=document.getElementById('story-chat');
+  const b=document.createElement('div');
+  b.style.cssText='background:'+(node.speaker==='kallion'?'rgba(253,252,248,.92)':'rgba(212,175,55,.92)')+';border-left:4px solid '+(node.speaker==='kallion'?'#4a2a5a':'#8b6914')+';padding:1.2rem 1.5rem;margin-bottom:1rem;border-radius:0 10px 10px 0;opacity:0;transform:translateY(15px);transition:all .6s;';
+  b.innerHTML=
+    (node.scene?'<img src="'+node.scene+'" style="width:100%;height:auto;border-radius:8px;margin-bottom:.8rem;display:block;">':'')+
+    '<div style="font-weight:700;color:#4a2a5a;margin-bottom:.5rem;font-size:1rem;">'+node.name+'</div>'+
+    '<div style="font-family:var(--serif-gr);font-size:1.25rem;line-height:2.1;color:#222;margin-bottom:.8rem;">'+node.gr+'</div>'+
+    '<button style="background:none;border:1px solid #4a2a5a;color:#4a2a5a;padding:.25rem .7rem;font-size:.8rem;cursor:pointer;border-radius:4px;font-family:var(--serif-cn);" onclick="this.nextElementSibling.style.display=this.nextElementSibling.style.display===\'block\'?\'none\':\'block\'">显示中译</button>'+
+    '<div style="display:none;margin-top:.6rem;font-family:var(--serif-cn);font-size:1rem;line-height:1.9;color:#444;">'+node.zh+'</div>';
+  chat.appendChild(b);
+  chat.scrollTop=chat.scrollHeight;
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{b.style.opacity='1';b.style.transform='translateY(0)';}));
+  const choicesBox=document.getElementById('story-choices');
+  choicesBox.innerHTML='';
+  if(node.end){
+    setTimeout(()=>showEnding(storyStep),1500);
+    return;
+  }
+  node.choices.forEach((c,i)=>{
+    const btn=document.createElement('button');
+    btn.style.cssText='background:rgba(255,255,255,.9);border:1px solid rgba(212,175,55,.5);border-radius:8px;padding:.9rem 1.3rem;cursor:pointer;text-align:left;font-size:1rem;color:#333;line-height:1.8;opacity:0;transform:translateX(-15px);transition:all .5s;';
+    btn.innerHTML='<span style="font-family:var(--serif-cn);font-weight:700;color:#8b6914;margin-right:.5rem;">'+c.text+'</span>'+c.zh;
+    btn.addEventListener('click',()=>{storyStep=c.next;renderStoryNode();});
+    choicesBox.appendChild(btn);
+    setTimeout(()=>{btn.style.opacity='1';btn.style.transform='translateX(0)';},i*200);
+  });
+}
+
+function showEnding(key){
+  const e=ENDINGS[key];
+  document.getElementById('story-overlay').style.display='none';
+  document.getElementById('ending-page').style.display='block';
+  document.getElementById('ending-img').src=e.img;
+  document.getElementById('ending-title').textContent=e.title;
+  document.getElementById('ending-text').textContent=e.text;
+  document.getElementById('ending-fazit').innerHTML=e.fazit;
+}
+
+document.getElementById('ending-restart').addEventListener('click',function(){
+  document.getElementById('ending-page').style.display='none';
+  document.getElementById('story-chat').innerHTML='';
+  document.getElementById('story-overlay').style.display='block';
+  storyStep='n0';
+  renderStoryNode();
+});
+
+document.getElementById('ending-close').addEventListener('click',function(){
+  document.getElementById('ending-page').style.display='none';
+});
+
+/* ── 页面切换 ── */
+const links=document.querySelectorAll('nav.topbar a');
+const pages=document.querySelectorAll('section.page');
+links.forEach(a=>{
+  a.addEventListener('click',()=>{
+    const target=a.dataset.page;
+    links.forEach(x=>x.classList.remove('active'));
+    a.classList.add('active');
+    pages.forEach(p=>p.classList.remove('visible'));
+    document.getElementById('page-'+target).classList.add('visible');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ── Lightbox 图片放大 ── */
+const lb=document.getElementById('lightbox');
+const lbImg=document.getElementById('lightboxImg');
+const lbCap=document.getElementById('lightboxCaption');
+document.querySelectorAll('.imgbox').forEach(box=>{
+  box.addEventListener('click',()=>{
+    const src=box.dataset.src;
+    if(!src)return;
+    lbImg.src=src;
+    const h3=box.parentElement.querySelector('.body h3');
+    lbCap.textContent=h3?h3.textContent:'';
+    lb.classList.add('show');
+  });
+});
+lb.addEventListener('click',()=>lb.classList.remove('show'));
+
+/* ── 双选项子菜单切换 ── */
+const subStop=document.getElementById('sub-stop');
+const subWalk=document.getElementById('sub-walk');
+const cityStop=document.getElementById('city-stop');
+const cityWalk=document.getElementById('city-walk');
+subStop.addEventListener('click',()=>{
+  subStop.classList.add('active');subWalk.classList.remove('active');
+  cityStop.style.display='';cityWalk.style.display='none';
+});
+subWalk.addEventListener('click',()=>{
+  subWalk.classList.add('active');subStop.classList.remove('active');
+  cityWalk.style.display='';cityStop.style.display='none';
+});
+
+/* ── 交互地图：红点导航球拖动 ── */
+const navBall=document.getElementById('navBall');
+const mapBox=document.getElementById('mapBox');
+let isDragging=false;
+let dragOffsetX=0,dragOffsetY=0;
+
+navBall.addEventListener('mousedown',startDrag);
+navBall.addEventListener('touchstart',startDrag,{passive:false});
+function startDrag(e){
+  e.preventDefault();
+  isDragging=true;
+  navBall.classList.add('dragging');
+  const pt=getPoint(e);
+  const rect=mapBox.getBoundingClientRect();
+  const ballRect=navBall.getBoundingClientRect();
+  dragOffsetX=pt.x-ballRect.left+rect.left;
+  dragOffsetY=pt.y-ballRect.top+rect.top;
+  document.addEventListener('mousemove',dragMove);
+  document.addEventListener('touchmove',dragMove,{passive:false});
+  document.addEventListener('mouseup',endDrag);
+  document.addEventListener('touchend',endDrag);
+}
+function getPoint(e){
+  if(e.touches&&e.touches[0])return{x:e.touches[0].clientX,y:e.touches[0].clientY};
+  return{x:e.clientX,y:e.clientY};
+}
+function dragMove(e){
+  if(!isDragging)return;
+  e.preventDefault();
+  const pt=getPoint(e);
+  const rect=mapBox.getBoundingClientRect();
+  let x=pt.x-rect.left-dragOffsetX;
+  let y=pt.y-rect.top-dragOffsetY;
+  x=Math.max(0,Math.min(rect.width-36,x));
+  y=Math.max(0,Math.min(rect.height-36,y));
+  navBall.style.left=x+'px';
+  navBall.style.top=y+'px';
+}
+function endDrag(){
+  isDragging=false;
+  navBall.classList.remove('dragging');
+  document.removeEventListener('mousemove',dragMove);
+  document.removeEventListener('touchmove',dragMove);
+  document.removeEventListener('mouseup',endDrag);
+  document.removeEventListener('touchend',endDrag);
+  /* 拖动结束后检测是否靠近地标 */
+  setTimeout(checkProximity,100);
+}
+
+/* ── 地标数据与渲染 ── */
+const LANDMARKS=[
+  {name:'凯尔苏斯图书馆',x:12,y:3,img:'reconstructions/01_celsus_library.jpg',desc:'为纪念亚细亚总督凯尔苏斯而建，曾藏书一万二千卷。'},
+  {name:'图书馆广场',x:18,y:8,img:'reconstructions/01_celsus_library.jpg',desc:'图书馆前的开放广场，市民集会与读书之所。'},
+  {name:'哈德良门',x:15,y:12,img:'reconstructions/02_hadrian_gate.jpg',desc:'纪念哈德良巡幸的凯旋门，库瑞忒斯大街的起点。'},
+  {name:'安德罗克洛斯英雄墓',x:17,y:16,img:'reconstructions/02_hadrian_gate.jpg',desc:'爱奥尼亚建城者安德罗克洛斯的纪念碑。'},
+  {name:'八角亭',x:14,y:19,img:'reconstructions/10_hadrian_temple.jpg',desc:'疑为纪念屋大维娅的陵墓，八角形建筑。'},
+  {name:'哈德良神庙',x:28,y:19,img:'reconstructions/10_hadrian_temple.jpg',desc:'供奉被神化的哈德良的科林斯柱式神庙。'},
+  {name:'瓦里乌斯浴场',x:30,y:23,img:'reconstructions/11_varius_bath.jpg',desc:'罗马时期的公共浴场，附设健身房与图书馆。'},
+  {name:'图拉真喷泉',x:32,y:28,img:'reconstructions/09_trajan_fountain.jpg',desc:'八角形喷泉壁龛，昔日清泉涌出。'},
+  {name:'库瑞忒斯大街',x:34,y:38,img:'reconstructions/04_curetes_street.jpg',desc:'从哈德良门到图书馆的主街，两侧柱廊林立。'},
+  {name:'梅米乌斯纪念碑',x:44,y:42,img:'reconstructions/04_curetes_street.jpg',desc:'纪念西庇阿斯家族的凯旋纪念碑。'},
+  {name:'胜利女神雕像',x:38,y:46,img:'reconstructions/09_trajan_fountain.jpg',desc:'展开双翼的 Nike 残雕，装饰于喷泉与拱门。'},
+  {name:'议事厅宴会厅',x:53,y:47,img:'reconstructions/08_bouleuterion.jpg',desc:'议事厅附属的宴会厅，供奉公共圣火。'},
+  {name:'双碑神庙区',x:60,y:46,img:'reconstructions/08_bouleuterion.jpg',desc:'两座纪念性祭坛并列的神圣区域。'},
+  {name:'议会厅（Bouleuterion）',x:66,y:49,img:'reconstructions/08_bouleuterion.jpg',desc:'城邦议事会集会场所，可容纳约1400人。'},
+  {name:'音乐厅（Odeion）',x:68,y:53,img:'reconstructions/08_bouleuterion.jpg',desc:'小型半圆形剧场，音乐演出与议事兼用。'},
+  {name:'公民广场（Agora）',x:56,y:67,img:'reconstructions/07_agora.jpg',desc:'城市的商业与社交中心，四周柱廊环绕。'},
+  {name:'多米提安神庙基座',x:32,y:62,img:'reconstructions/10_hadrian_temple.jpg',desc:'供奉多米提安的神庙高台，后改建为涅尔瓦神庙。'},
+  {name:'山坡住宅区',x:22,y:40,img:'reconstructions/06_terrace_houses.jpg',desc:'贵族宅邸，墙面饰有精美的灰泥壁画与马赛克。'},
+  {name:'阿尔忒弥斯神庙区域',x:15,y:6,img:'reconstructions/03_artemis_temple.jpg',desc:'古代世界七大奇迹之一，今日仅余一根孤柱。'},
+];
+
+/* 渲染地标 */
+const mapBoxEl=document.getElementById('mapBox');
+LANDMARKS.forEach((lm,i)=>{
+  const el=document.createElement('div');
+  el.className='landmark';
+  el.style.left=lm.x+'%';
+  el.style.top=lm.y+'%';
+  el.innerHTML='<div class="pin"></div><div class="label">'+lm.name+'</div>';
+  el.addEventListener('click',(e)=>{
+    e.stopPropagation();
+    openRecon(lm);
+  });
+  mapBoxEl.appendChild(el);
+});
+
+/* 还原图Lightbox */
+const reconLb=document.getElementById('recon-lightbox');
+const reconImg=document.getElementById('reconImg');
+const reconTitle=document.getElementById('reconTitle');
+const reconDesc=document.getElementById('reconDesc');
+function openRecon(lm){
+  reconImg.src=lm.img;
+  reconTitle.textContent=lm.name;
+  reconDesc.textContent=lm.desc;
+  reconLb.classList.add('show');
+}
+reconLb.addEventListener('click',()=>reconLb.classList.remove('show'));
+
+/* ── 红点靠近地标自动检测 ── */
+let autoOpened=null;
+function checkProximity(){
+  if(isDragging)return;
+  const ballRect=navBall.getBoundingClientRect();
+  const mapRect=mapBoxEl.getBoundingClientRect();
+  const ballX=ballRect.left-mapRect.left+ballRect.width/2;
+  const ballY=ballRect.top-mapRect.top+ballRect.height/2;
+  let found=null;
+  for(const lm of LANDMARKS){
+    const lmX=mapRect.width*lm.x/100;
+    const lmY=mapRect.height*lm.y/100;
+    const dist=Math.sqrt(Math.pow(ballX-lmX,2)+Math.pow(ballY-lmY,2));
+    if(dist<60){found=lm;break;}
+  }
+  if(found&&found!==autoOpened){
+    autoOpened=found;
+    openRecon(found);
+  }
+  if(!found){autoOpened=null;}
+}
+
+/* ── 文献渲染 ── */
+const GROUP_LABEL={
+  founding:'建城传说',artemis_temple:'阿尔忒弥斯神庙',geography:'地理与港口',
+  famous:'赫拉克利特与名人',novel:'以弗所传奇',christian:'基督教与书信',
+  jewish:'犹太社团',papyri:'纸草文书',plutarch:'普鲁塔克集',athenaeus:'阿特纳奥斯集',
+  xenophon:'色诺芬集',games:'竞技与节庆',trade:'物产与贸易',other:'其他'
+};
+function getGroup(n){return GROUP_OF[n]||'other';}
+
+let currentGroup='all';
+let searchTerm='';
+
+function renderLit(){
+  const list=document.getElementById('litList');
+  const count=document.getElementById('litCount');
+
+  /* 碑铭集 */
+  if(currentGroup==='inscriptions'){
+    let items=INSCDATA;
+    if(searchTerm){
+      const s=searchTerm.toLowerCase();
+      items=items.filter(d=>
+        (d.id&&d.id.toLowerCase().includes(s))||
+        (d.gr&&d.gr.toLowerCase().includes(s))||
+        (d.findspot&&d.findspot.toLowerCase().includes(s))||
+        (d.note&&d.note.toLowerCase().includes(s))
+      );
+    }
+    count.textContent='共 '+items.length+' 条碑铭（来源：Packhum PHI / McCabe, Ephesos）';
+    if(!items.length){
+      list.innerHTML='<p style="color:#999;padding:2rem;text-align:center;">未找到匹配的碑铭</p>';
+      return;
+    }
+    list.innerHTML=items.map((d,i)=>{
+      const gr=(d.gr||'').replace(/</g,'&lt;');
+      const note=(d.note||'').replace(/</g,'&lt;');
+      const period=(d.period||'').replace(/</g,'&lt;');
+      return `<div class="insc-entry">
+        <div class="insc-head">
+          <span class="insc-id">${d.id}</span>
+          <span class="insc-find">${d.findspot||'发现地点不详'}</span>
+        </div>
+        ${period?`<div style="font-size:.82rem;color:var(--gold);margin-bottom:.5rem;letter-spacing:.05em;">📜 ${period}</div>`:''}
+        <span class="insc-gr">${gr}</span>
+        <button class="toggle-zh" data-i="${i}">显示中译</button>
+        <div class="insc-zh" id="insc-zh-${i}">
+          <strong>【译注】</strong>${note}
+        </div>
+      </div>`;
+    }).join('');
+    /* 绑定按钮 */
+    list.querySelectorAll('.toggle-zh').forEach(btn=>{
+      btn.addEventListener('click',()=>{
+        const zi=document.getElementById('insc-zh-'+btn.dataset.i);
+        zi.classList.toggle('show');
+        btn.textContent=zi.classList.contains('show')?'隐藏中译':'显示中译';
+      });
+    });
+    return;
+  }
+
+  /* 普通文献 */
+  let items=LITDATA;
+  if(currentGroup!=='all'){
+    items=items.filter(d=>getGroup(d.n)===currentGroup);
+  }
+  if(searchTerm){
+    const s=searchTerm.toLowerCase();
+    items=items.filter(d=>
+      (d.author&&d.author.toLowerCase().includes(s))||
+      (d.title&&d.title.toLowerCase().includes(s))||
+      (d.cite&&d.cite.toLowerCase().includes(s))||
+      (d.zh&&d.zh.toLowerCase().includes(s))||
+      (d.gr&&d.gr.toLowerCase().includes(s))
+    );
+  }
+  count.textContent='共 '+items.length+' 条';
+  if(!items.length){
+    list.innerHTML='<p style="color:#999;padding:2rem;text-align:center;">未找到匹配的条目</p>';
+    return;
+  }
+  list.innerHTML=items.map(d=>{
+    const gr=d.gr?d.gr.replace(/</g,'&lt;'):'';
+    const zh=d.zh?d.zh.replace(/</g,'&lt;'):'';
+    return `<div class="lit-entry">
+      <div class="src">${d.cite||''}<span class="period">${d.period||''} · ${d.genre||''}</span></div>
+      ${gr?`<span class="gr">${gr}</span>`:''}
+      ${zh?`<div class="zh">${zh}</div>`:''}
+    </div>`;
+  }).join('');
+}
+
+/* 文献子页签 */
+document.querySelectorAll('.lit-tabs button').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.lit-tabs button').forEach(x=>x.classList.remove('on'));
+    b.classList.add('on');
+    currentGroup=b.dataset.group;
+    renderLit();
+  });
+});
+
+/* 搜索 */
+document.getElementById('litSearch').addEventListener('input',function(){
+  searchTerm=this.value.trim();
+  renderLit();
+});
+
+/* 初始渲染 */
+renderLit();
+
+/* ── 图片懒加载渐显 ── */
+const imgs=document.querySelectorAll('.imgbox img');
+const obs=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      const img=e.target;
+      if(img.complete){img.classList.add('loaded');}
+      else{img.onload=()=>img.classList.add('loaded');}
+      obs.unobserve(img);
+    }
+  });
+},{rootMargin:'100px'});
+imgs.forEach(i=>obs.observe(i));
+</script>
+</body>
+</html>
